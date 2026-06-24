@@ -52,7 +52,10 @@
       .lp .nav{height:60px;display:flex;align-items:center;gap:9px;padding:0 22px;background:rgba(255,255,255,.05)}
       .lp .nav .d{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)}
       .lp .nav .u{flex:1;height:34px;margin-left:10px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;padding:0 16px;font:600 19px "Inter",system-ui,sans-serif;color:var(--mut)}
-      .lp .hero{padding:40px 30px 30px;background:radial-gradient(120% 90% at 25% 0%,rgba(45,119,188,.55),rgba(41,171,226,.16))}
+      .lp .hero{padding:40px 30px 30px;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 25% 0%,rgba(45,119,188,.55),rgba(41,171,226,.16))}
+      .lp .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+      .lp .hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,18,40,.55),rgba(10,16,32,.86)),radial-gradient(120% 90% at 25% 0%,rgba(45,119,188,.5),rgba(41,171,226,.14))}
+      .lp .hero>*{position:relative;z-index:2}
       .lp .badge{display:inline-block;font:700 18px "Inter",system-ui,sans-serif;color:var(--cy2);background:rgba(41,171,226,.15);padding:8px 16px;border-radius:100px;margin-bottom:16px}
       .lp .h{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:1.02}
       .lp .h .l2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -61,7 +64,7 @@
         background:var(--grad);box-shadow:0 16px 40px rgba(41,171,226,.5);position:relative}
       .lp .cbtn .tap{position:absolute;inset:0;border-radius:14px;border:3px solid #fff;opacity:0}
       .lp .strip{display:flex;gap:16px;padding:24px 30px}
-      .lp .strip>div{flex:1;height:120px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+      .lp .strip>div{flex:1;height:120px;border-radius:14px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.1)}
       .lp .quote{margin:4px 30px;padding:22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
       .lp .quote .s{color:var(--star);font-size:24px}
       .lp .quote .q{font-size:24px;margin-top:8px;color:#dfe4ff}
@@ -158,12 +161,14 @@
               <div data-hf-id="hf-oj6s" class="lp">
                 <div data-hf-id="hf-e5hr" class="nav"><span data-hf-id="hf-5jqr" class="d"></span><span data-hf-id="hf-fjwz" class="d"></span><span data-hf-id="hf-f5ly" class="d"></span><span data-hf-id="hf-xo89" class="u">www.tunegocio.com</span></div>
                 <div data-hf-id="hf-hie8" class="hero">
+                  <img data-hf-id="hf-herobg" class="hero-bg" src="assets/img/hero.jpg" alt="">
+                  <div data-hf-id="hf-heroov" class="hero-ov"></div>
                   <span data-hf-id="hf-4yfx" class="badge">TU NEGOCIO</span>
                   <div data-hf-id="hf-kj5c" class="h"><div data-hf-id="hf-ma9v" class="l1">Atrae más</div><div data-hf-id="hf-zvft" class="l2">clientes hoy</div></div>
                   <div data-hf-id="hf-svg1" class="subt">Página web profesional, lista para vender.</div>
                   <span data-hf-id="hf-c11w" class="cbtn"><span data-hf-id="hf-u7vk" class="tap"></span></span>
                 </div>
-                <div data-hf-id="hf-0u8q" class="strip"><div data-hf-id="hf-yeow"></div><div data-hf-id="hf-y7yw"></div><div data-hf-id="hf-x11t"></div></div>
+                <div data-hf-id="hf-0u8q" class="strip"><div data-hf-id="hf-yeow" style="background-image:url('assets/img/t1.jpg')"></div><div data-hf-id="hf-y7yw" style="background-image:url('assets/img/t2.jpg')"></div><div data-hf-id="hf-x11t" style="background-image:url('assets/img/t3.jpg')"></div></div>
                 <div data-hf-id="hf-hxss" class="quote"><div data-hf-id="hf-wlni" class="s">★★★★★</div><div data-hf-id="hf-f7xp" class="q">“Aumentamos nuestros contactos.”</div></div>
                 <div data-hf-id="hf-c7xe" class="form"><div data-hf-id="hf-42iu" class="f"></div><div data-hf-id="hf-0hca" class="f"></div><div data-hf-id="hf-20bu" class="send"></div></div>
               </div>
