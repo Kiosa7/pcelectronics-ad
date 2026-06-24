@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Generated output
+renders/
+.waveform-cache/
+
+# OS
+Thumbs.db
+.DS_Store

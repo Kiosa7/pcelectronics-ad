@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git -C \"c:\\\\Users\\\\ingch\\\\landing-ad\\\\pcelectronics-ad\" init)",
+      "PowerShell(git -C \"c:\\\\Users\\\\ingch\\\\landing-ad\\\\pcelectronics-ad\" add -A)",
+      "PowerShell(git -C \"c:\\\\Users\\\\ingch\\\\landing-ad\\\\pcelectronics-ad\" status --short)"
+    ]
+  }
+}

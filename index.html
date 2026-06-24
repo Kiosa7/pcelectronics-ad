@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>PcElectronics — Landing Pages 9:16</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face{font-family:"Inter";src:url("assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+      @font-face{font-family:"Sora";src:url("assets/fonts/sora.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+      :root{
+        --vio:#1B5FA0; --vio2:#2D77BC; --cy:#1f9fd4; --cy2:#29ABE2;
+        --gray:#A0A6AB; --grn:#25d366; --ink:#060b16; --ink2:#0a1428;
+        --txt:#f5f7ff; --mut:#9fb0cc; --star:#f5b942;
+        --grad:linear-gradient(100deg,#29ABE2,#2D77BC);
+        --gold-grad:linear-gradient(100deg,#3ec6f2,#1B5FA0);
+        --font:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+        --display:"Sora","Inter",system-ui,sans-serif;
+      }
+      *{margin:0;padding:0;box-sizing:border-box}
+      html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Inter",system-ui,sans-serif}
+      #root{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--txt);
+        background:
+          radial-gradient(120% 70% at 50% -8%, #16204a 0%, transparent 55%),
+          radial-gradient(100% 55% at 50% 108%, #0d1740 0%, transparent 60%),
+          linear-gradient(180deg,var(--ink) 0%, var(--ink2) 100%);}
+
+      .blob{position:absolute;border-radius:50%;filter:blur(95px);opacity:.42;mix-blend-mode:screen;will-change:transform;z-index:0}
+      .blob.a{width:760px;height:760px;background:radial-gradient(circle,#2D77BC,transparent 70%);left:-180px;top:90px}
+      .blob.b{width:680px;height:680px;background:radial-gradient(circle,#29ABE2,transparent 70%);right:-160px;top:880px}
+      #particles{position:absolute;inset:0;z-index:1;pointer-events:none}
+      #particles .pt{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 10px rgba(255,255,255,.4)}
+      .vignette{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%, transparent 58%, rgba(0,0,0,.5) 100%)}
+
+      .scene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 80px;transform-origin:center center;opacity:0;visibility:hidden}
+      .kicker{display:inline-flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+        color:var(--cy2);padding:13px 26px;border:1px solid rgba(41,171,226,.35);border-radius:100px;background:rgba(41,171,226,.07)}
+      .cap{position:absolute;left:80px;right:80px;bottom:175px;text-align:center}
+      .cap h2{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:72px;line-height:1.06;letter-spacing:-1.5px}
+      .cap p{margin-top:18px;font-size:36px;color:var(--mut);font-weight:500}
+      .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+      .tag{position:absolute;top:150px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:14px;
+        font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:2px;text-transform:uppercase;padding:16px 32px;border-radius:100px;
+        color:#04253f;background:var(--grad);box-shadow:0 16px 50px rgba(41,171,226,.5);z-index:6;white-space:nowrap}
+      .tag .dotlive{width:16px;height:16px;border-radius:50%;background:#04253f}
+
+      .phone{width:500px;height:1010px;border-radius:60px;background:#0c1226;border:2px solid rgba(255,255,255,.14);
+        box-shadow:0 60px 130px rgba(0,0,0,.65), 0 0 70px rgba(41,171,226,.18);overflow:hidden;position:relative;margin-top:30px;transform-origin:center center}
+      .phone .scr{position:absolute;inset:14px;border-radius:48px;overflow:hidden;background:#0a1024}
+      .lp{position:absolute;inset:0;background:linear-gradient(180deg,#0b1228,#0a1020)}
+      .lp .nav{height:60px;display:flex;align-items:center;gap:9px;padding:0 22px;background:rgba(255,255,255,.05)}
+      .lp .nav .d{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.22)}
+      .lp .nav .u{flex:1;height:34px;margin-left:10px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;padding:0 16px;font:600 19px "Inter",system-ui,sans-serif;color:var(--mut)}
+      .lp .hero{padding:40px 30px 30px;background:radial-gradient(120% 90% at 25% 0%,rgba(45,119,188,.55),rgba(41,171,226,.16))}
+      .lp .badge{display:inline-block;font:700 18px "Inter",system-ui,sans-serif;color:var(--cy2);background:rgba(41,171,226,.15);padding:8px 16px;border-radius:100px;margin-bottom:16px}
+      .lp .h{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:1.02}
+      .lp .h .l2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .lp .subt{color:var(--mut);font-size:24px;margin-top:12px}
+      .lp .cbtn{margin-top:24px;display:block;width:220px;height:62px;border-radius:14px;
+        background:var(--grad);box-shadow:0 16px 40px rgba(41,171,226,.5);position:relative}
+      .lp .cbtn .tap{position:absolute;inset:0;border-radius:14px;border:3px solid #fff;opacity:0}
+      .lp .strip{display:flex;gap:16px;padding:24px 30px}
+      .lp .strip>div{flex:1;height:120px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+      .lp .quote{margin:4px 30px;padding:22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+      .lp .quote .s{color:var(--star);font-size:24px}
+      .lp .quote .q{font-size:24px;margin-top:8px;color:#dfe4ff}
+      .lp .form{padding:14px 30px}
+      .lp .form .f{height:50px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:12px;border:1px solid rgba(255,255,255,.1)}
+      .lp .form .send{height:54px;border-radius:12px;background:var(--grad);box-shadow:0 12px 30px rgba(41,171,226,.4)}
+
+      .edu-head{text-align:center;margin-bottom:46px}
+      .edu-head h2{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:66px;line-height:1.06;letter-spacing:-1.5px}
+      .edu-head p{margin-top:18px;font-size:32px;color:var(--mut);max-width:820px;margin-left:auto;margin-right:auto}
+      .why{display:flex;flex-direction:column;gap:22px;width:100%;max-width:880px}
+      .wrow{display:flex;align-items:center;gap:28px;padding:26px 34px;border-radius:22px;
+        background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 44px rgba(0,0,0,.3)}
+      .wic{flex:0 0 90px;width:90px;height:90px;border-radius:20px;background:rgba(41,171,226,.14);
+        display:flex;align-items:center;justify-content:center;border:1px solid rgba(41,171,226,.25)}
+      .wic svg{width:48px;height:48px;stroke:#29ABE2;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .wtx{display:flex;flex-direction:column;gap:4px}
+      .wtx b{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:700;font-size:38px;letter-spacing:-.5px}
+      .wtx span{font-size:27px;color:var(--mut)}
+
+      .pkg{width:840px;border-radius:34px;padding:50px 54px 42px;position:relative;transform-origin:center center;
+        background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+        border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 120px rgba(0,0,0,.5)}
+      .pkg.reco{border:2px solid transparent;background:
+        linear-gradient(180deg,rgba(41,171,226,.10),rgba(255,255,255,.03)) padding-box,
+        var(--gold-grad) border-box;box-shadow:0 50px 130px rgba(41,171,226,.3)}
+      .ribbon{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;
+        font-size:27px;letter-spacing:2px;padding:14px 36px;border-radius:100px;color:#fff;background:var(--gold-grad);
+        box-shadow:0 16px 40px rgba(41,171,226,.5);text-transform:uppercase;white-space:nowrap;transform-origin:center center}
+      .steps{display:flex;gap:14px;justify-content:center;margin-bottom:28px}
+      .steps i{width:50px;height:9px;border-radius:100px;background:rgba(255,255,255,.18)}
+      .steps i.on{background:var(--grad)}
+      .pkg-name{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:58px;letter-spacing:-1px}
+      .pkg-tag{font-size:27px;color:var(--mut);margin-top:6px}
+      .pkg-price{margin:22px 0 28px;font-family:"Sora","Inter",system-ui,sans-serif;font-weight:900;display:flex;align-items:baseline;gap:8px}
+      .pkg-price .cur{font-size:48px;color:var(--cy2)}
+      .pkg-price .num{font-size:102px;letter-spacing:-2px;line-height:1}
+      .pkg-price .mxn{font-size:36px;color:var(--mut);font-weight:700;margin-left:6px}
+      .feats{list-style:none;display:flex;flex-direction:column;gap:17px}
+      .feats li{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:500}
+      .feats li .ck{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#04253f;font-weight:900;font-size:22px}
+      .pkg.reco .feats li .ck{background:var(--gold-grad);color:#fff}
+      .delivery{margin-top:28px;font-size:29px;color:var(--mut);display:inline-flex;align-items:center;gap:14px;
+        padding:16px 28px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+      .delivery svg{width:32px;height:32px;stroke:var(--cy2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+      .compare{display:flex;gap:24px;align-items:flex-end;margin-top:44px}
+      .ccard{width:236px;border-radius:24px;padding:34px 24px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transform-origin:center center}
+      .ccard.reco{transform:scale(1.12);border:2px solid transparent;background:linear-gradient(180deg,rgba(41,171,226,.12),rgba(255,255,255,.03)) padding-box,var(--gold-grad) border-box;box-shadow:0 30px 70px rgba(41,171,226,.3)}
+      .ccard .cn{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:700;font-size:31px}
+      .ccard .cp{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:900;font-size:48px;margin-top:12px}
+      .ccard.reco .cp{color:var(--cy2)}
+      .ccard .cm{font-size:23px;color:var(--mut)}
+      .ccard .crib{font-size:20px;font-weight:800;letter-spacing:1px;color:#fff;background:var(--gold-grad);border-radius:100px;padding:6px 16px;display:inline-block;margin-bottom:14px;text-transform:uppercase}
+
+      .brandmark{margin-bottom:50px;display:flex;align-items:center;justify-content:center}
+      .logo-plate{width:460px;border-radius:40px;background:#fff;padding:34px 40px 28px;
+        box-shadow:0 40px 100px rgba(41,171,226,.4);position:relative;transform-origin:center center}
+      .logo-plate img{width:100%;display:block}
+      .cta-h{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:900;font-size:84px;line-height:1.04;letter-spacing:-2px;text-align:center}
+      .cta-sub{margin-top:24px;font-size:38px;color:var(--mut);text-align:center;max-width:820px}
+      .wa-btn{margin-top:58px;font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:32px;line-height:1;white-space:nowrap;color:#06140b;background:linear-gradient(100deg,#25d366,#1ebe5a);
+        padding:40px 70px;border-radius:24px;display:flex;width:max-content;max-width:100%;align-items:center;gap:20px;position:relative}
+      .wa-glow{position:absolute;inset:-4px;border-radius:28px;background:linear-gradient(100deg,#25d366,#1ebe5a);filter:blur(26px);opacity:.4;z-index:-1}
+      .wa-ic{width:66px;height:66px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+      .wa-ic svg{width:44px;height:44px}
+      .contact{margin-top:44px;font-size:33px;color:var(--mut);letter-spacing:.5px;display:inline-flex;align-items:center;gap:16px}
+      .fb-ic{width:48px;height:48px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center}
+      .fb-ic svg{width:36px;height:36px}
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
+      <!-- Voiceover (Google Cloud TTS, es-US-Neural2-B) — direct children of root -->
+      <audio data-hf-id="hf-uiko" id="v1" src="assets/voice/s1.mp3" data-start="0.2" data-duration="2.3" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-raye" id="v2" src="assets/voice/s2.mp3" data-start="3.2" data-duration="3.65" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-e7ir" id="v3" src="assets/voice/s3.mp3" data-start="7.7" data-duration="2.6" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-tpxe" id="v4" src="assets/voice/s4.mp3" data-start="11.3" data-duration="3.45" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3g9l" id="v5" src="assets/voice/s5.mp3" data-start="14.9" data-duration="3.3" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3f6p" id="v6" src="assets/voice/s6.mp3" data-start="18.5" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-0udf" id="vcta" src="assets/voice/cta.mp3" data-start="21.8" data-duration="5.45" data-track-index="5" data-volume="1"></audio>
+
+      <div data-hf-id="hf-uy4m" id="stage" class="stage clip" data-start="0" data-duration="27.5" data-track-index="1" style="position:absolute;inset:0">
+
+        <div data-hf-id="hf-07t4" class="blob a"></div>
+        <div data-hf-id="hf-8voz" class="blob b"></div>
+        <div data-hf-id="hf-x682" id="particles"></div>
+
+        <!-- 1 HOOK -->
+        <section data-hf-id="hf-mcnq" class="scene" id="s1">
+          <div data-hf-id="hf-g2q3" class="tag"><span data-hf-id="hf-5irc" class="dotlive"></span>Tu Landing Page</div>
+          <div data-hf-id="hf-kda4" class="phone">
+            <div data-hf-id="hf-zn7g" class="scr">
+              <div data-hf-id="hf-oj6s" class="lp">
+                <div data-hf-id="hf-e5hr" class="nav"><span data-hf-id="hf-5jqr" class="d"></span><span data-hf-id="hf-fjwz" class="d"></span><span data-hf-id="hf-f5ly" class="d"></span><span data-hf-id="hf-xo89" class="u">www.tunegocio.com</span></div>
+                <div data-hf-id="hf-hie8" class="hero">
+                  <span data-hf-id="hf-4yfx" class="badge">TU NEGOCIO</span>
+                  <div data-hf-id="hf-kj5c" class="h"><div data-hf-id="hf-ma9v" class="l1">Atrae más</div><div data-hf-id="hf-zvft" class="l2">clientes hoy</div></div>
+                  <div data-hf-id="hf-svg1" class="subt">Página web profesional, lista para vender.</div>
+                  <span data-hf-id="hf-c11w" class="cbtn"><span data-hf-id="hf-u7vk" class="tap"></span></span>
+                </div>
+                <div data-hf-id="hf-0u8q" class="strip"><div data-hf-id="hf-yeow"></div><div data-hf-id="hf-y7yw"></div><div data-hf-id="hf-x11t"></div></div>
+                <div data-hf-id="hf-hxss" class="quote"><div data-hf-id="hf-wlni" class="s">★★★★★</div><div data-hf-id="hf-f7xp" class="q">“Aumentamos nuestros contactos.”</div></div>
+                <div data-hf-id="hf-c7xe" class="form"><div data-hf-id="hf-42iu" class="f"></div><div data-hf-id="hf-0hca" class="f"></div><div data-hf-id="hf-20bu" class="send"></div></div>
+              </div>
+            </div>
+          </div>
+          <div data-hf-id="hf-2mgg" class="cap"><h2 data-hf-id="hf-xoho">Creamos tu <span data-hf-id="hf-ryuj" class="hl">Landing Page</span></h2><p data-hf-id="hf-vylr">tu página web profesional para tu negocio.</p></div>
+        </section>
+
+        <!-- 2 EDUCATIVO -->
+        <section data-hf-id="hf-iejp" class="scene" id="s2">
+          <div data-hf-id="hf-ozrf" class="edu-head">
+            <h2 data-hf-id="hf-pvoo">¿Qué es una <span data-hf-id="hf-s26j" class="hl">Landing Page</span>?</h2>
+            <p data-hf-id="hf-kh0p">Una página web enfocada en un objetivo: que te contacten o te compren.</p>
+          </div>
+          <div data-hf-id="hf-8gym" class="why">
+            <div data-hf-id="hf-3c49" class="wrow"><span data-hf-id="hf-y6sw" class="wic"><svg data-hf-id="hf-y9f5" viewBox="0 0 24 24"><circle data-hf-id="hf-1iwn" cx="12" cy="12" r="9" /><path data-hf-id="hf-e5fq" d="M3 12h18" /><path data-hf-id="hf-8gg2" d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></span><div data-hf-id="hf-cmff" class="wtx"><b data-hf-id="hf-ihau">Tu presencia en internet 24/7</b><span data-hf-id="hf-dzuw">Tu negocio visible a toda hora, en cualquier dispositivo.</span></div></div>
+            <div data-hf-id="hf-t5nx" class="wrow"><span data-hf-id="hf-4c08" class="wic"><svg data-hf-id="hf-svtx" viewBox="0 0 24 24"><path data-hf-id="hf-bkkf" d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 18.9 6.9 21.7l1-5.7-4.1-4 5.7-.8z" stroke-width="1.6" /></svg></span><div data-hf-id="hf-qx2j" class="wtx"><b data-hf-id="hf-1f23">Transmite confianza</b><span data-hf-id="hf-idnu">Una imagen profesional que hace que te tomen en serio.</span></div></div>
+            <div data-hf-id="hf-ucl0" class="wrow"><span data-hf-id="hf-z341" class="wic"><svg data-hf-id="hf-u2r0" viewBox="0 0 24 24"><path data-hf-id="hf-8707" d="M4 20V4" /><path data-hf-id="hf-1poq" d="M4 20h16" /><path data-hf-id="hf-auss" d="M7 16l4-5 3 3 5-7" /><path data-hf-id="hf-wfsf" d="M19 7v4M19 7h-4" /></svg></span><div data-hf-id="hf-qiri" class="wtx"><b data-hf-id="hf-5bbr">Convierte visitas en clientes</b><span data-hf-id="hf-acx6">Pensada para guiar al visitante a contactarte.</span></div></div>
+            <div data-hf-id="hf-ty9z" class="wrow"><span data-hf-id="hf-zhf2" class="wic"><svg data-hf-id="hf-tofz" viewBox="0 0 24 24"><circle data-hf-id="hf-r9ft" cx="11" cy="11" r="7" /><path data-hf-id="hf-6eqt" d="M21 21l-4.3-4.3" /></svg></span><div data-hf-id="hf-q4gh" class="wtx"><b data-hf-id="hf-g19w">Te encuentran fácil</b><span data-hf-id="hf-fk0j">Llega desde Google, redes sociales y anuncios.</span></div></div>
+          </div>
+        </section>
+
+        <!-- 3 BÁSICO -->
+        <section data-hf-id="hf-hmvw" class="scene" id="s3">
+          <div data-hf-id="hf-tveu" class="pkg">
+            <div data-hf-id="hf-70xd" class="steps"><i data-hf-id="hf-l5u7" class="on"></i><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i></div>
+            <div data-hf-id="hf-wlql" class="pkg-name">Básico</div>
+            <div data-hf-id="hf-6v3g" class="pkg-tag">Ideal para empezar tu presencia online</div>
+            <div data-hf-id="hf-ngfq" class="pkg-price"><span data-hf-id="hf-qkdj" class="cur">$</span><span data-hf-id="hf-kg25" class="num">0</span><span data-hf-id="hf-j351" class="mxn">MXN</span></div>
+            <ul data-hf-id="hf-mlt3" class="feats">
+              <li data-hf-id="hf-9i3g"><span data-hf-id="hf-51x0" class="ck">✓</span>Landing page responsiva (1 página)</li>
+              <li data-hf-id="hf-oor6"><span data-hf-id="hf-juh8" class="ck">✓</span>Diseño personalizado</li>
+              <li data-hf-id="hf-rsr0"><span data-hf-id="hf-ink5" class="ck">✓</span>Formulario + botón de WhatsApp</li>
+              <li data-hf-id="hf-ewif"><span data-hf-id="hf-j1v6" class="ck">✓</span>Integración con redes sociales</li>
+              <li data-hf-id="hf-otyv"><span data-hf-id="hf-l1eb" class="ck">✓</span>Optimización móvil</li>
+              <li data-hf-id="hf-7uo9"><span data-hf-id="hf-lfpc" class="ck">✓</span>1 ronda de ajustes</li>
+            </ul>
+            <div data-hf-id="hf-vt3i" class="delivery"><svg data-hf-id="hf-uvd2" viewBox="0 0 24 24"><circle data-hf-id="hf-q513" cx="12" cy="12" r="9" /><path data-hf-id="hf-zcgb" d="M12 7v5l3 2" /></svg>Entrega 3 a 5 días hábiles</div>
+          </div>
+        </section>
+
+        <!-- 4 PROFESIONAL -->
+        <section data-hf-id="hf-54df" class="scene" id="s4">
+          <div data-hf-id="hf-b7y7" class="pkg reco">
+            <div data-hf-id="hf-f7xk" class="ribbon">★ Recomendado</div>
+            <div data-hf-id="hf-y0yt" class="steps"><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-j2zz" class="on"></i><i data-hf-id="hf-ylp6"></i></div>
+            <div data-hf-id="hf-murw" class="pkg-name">Profesional</div>
+            <div data-hf-id="hf-7ume" class="pkg-tag">Todo lo del Básico, enfocado en conversión</div>
+            <div data-hf-id="hf-fk9m" class="pkg-price"><span data-hf-id="hf-4qbr" class="cur">$</span><span data-hf-id="hf-zddt" class="num">0</span><span data-hf-id="hf-hk3d" class="mxn">MXN</span></div>
+            <ul data-hf-id="hf-wwav" class="feats">
+              <li data-hf-id="hf-ashb"><span data-hf-id="hf-k8s9" class="ck">✓</span>Diseño enfocado en conversión</li>
+              <li data-hf-id="hf-ifjq"><span data-hf-id="hf-kn3a" class="ck">✓</span>Hasta 5 secciones</li>
+              <li data-hf-id="hf-2rir"><span data-hf-id="hf-g9pz" class="ck">✓</span>Formulario conectado a correo</li>
+              <li data-hf-id="hf-tts5"><span data-hf-id="hf-go10" class="ck">✓</span>Google Maps + Analytics</li>
+              <li data-hf-id="hf-ajq6"><span data-hf-id="hf-uflg" class="ck">✓</span>SEO básico + animaciones</li>
+              <li data-hf-id="hf-a59h"><span data-hf-id="hf-u1af" class="ck">✓</span>2 rondas de ajustes</li>
+            </ul>
+            <div data-hf-id="hf-hpeq" class="delivery"><svg data-hf-id="hf-uh21" viewBox="0 0 24 24"><circle data-hf-id="hf-pqq2" cx="12" cy="12" r="9" /><path data-hf-id="hf-3gob" d="M12 7v5l3 2" /></svg>Entrega 5 a 7 días hábiles</div>
+          </div>
+        </section>
+
+        <!-- 5 PREMIUM -->
+        <section data-hf-id="hf-yynm" class="scene" id="s5">
+          <div data-hf-id="hf-751m" class="pkg">
+            <div data-hf-id="hf-z7vw" class="steps"><i data-hf-id="hf-0l8b"></i><i data-hf-id="hf-0zjc"></i><i data-hf-id="hf-iooy" class="on"></i></div>
+            <div data-hf-id="hf-o48r" class="pkg-name">Premium</div>
+            <div data-hf-id="hf-ogod" class="pkg-tag">Todo lo del Profesional, al máximo nivel</div>
+            <div data-hf-id="hf-fykn" class="pkg-price"><span data-hf-id="hf-4c0q" class="cur">$</span><span data-hf-id="hf-0kaw" class="num">0</span><span data-hf-id="hf-ir0g" class="mxn">MXN</span></div>
+            <ul data-hf-id="hf-whzu" class="feats">
+              <li data-hf-id="hf-ekdx"><span data-hf-id="hf-tmze" class="ck">✓</span>Hasta 8 secciones</li>
+              <li data-hf-id="hf-evdx"><span data-hf-id="hf-t8od" class="ck">✓</span>Captura de prospectos + seguimiento</li>
+              <li data-hf-id="hf-fzeu"><span data-hf-id="hf-w0tk" class="ck">✓</span>Pixel de Meta</li>
+              <li data-hf-id="hf-qhq2"><span data-hf-id="hf-vmij" class="ck">✓</span>Optimización de velocidad</li>
+              <li data-hf-id="hf-ljmy"><span data-hf-id="hf-v87i" class="ck">✓</span>Formulario avanzado</li>
+              <li data-hf-id="hf-ummg"><span data-hf-id="hf-utwh" class="ck">✓</span>WhatsApp flotante + 3 ajustes</li>
+            </ul>
+            <div data-hf-id="hf-4xdk" class="delivery"><svg data-hf-id="hf-vnz4" viewBox="0 0 24 24"><circle data-hf-id="hf-pcf1" cx="12" cy="12" r="9" /><path data-hf-id="hf-32da" d="M12 7v5l3 2" /></svg>Entrega 7 a 10 días hábiles</div>
+          </div>
+        </section>
+
+        <!-- 6 VALOR -->
+        <section data-hf-id="hf-v0jl" class="scene" id="s6">
+          <div data-hf-id="hf-160m" class="kicker">◆ Diseño a tu medida</div>
+          <div data-hf-id="hf-krut" class="compare">
+            <div data-hf-id="hf-ncxd" class="ccard"><div data-hf-id="hf-nk6w" class="cn">Básico</div><div data-hf-id="hf-t9kt" class="cp">$1,500</div><div data-hf-id="hf-l8it" class="cm">MXN</div></div>
+            <div data-hf-id="hf-nwii" class="ccard reco"><div data-hf-id="hf-kmca" class="crib">★ Recomendado</div><div data-hf-id="hf-sqkf" class="cn">Profesional</div><div data-hf-id="hf-jey4" class="cp">$2,500</div><div data-hf-id="hf-g8mx" class="cm">MXN</div></div>
+            <div data-hf-id="hf-clr9" class="ccard"><div data-hf-id="hf-8oe0" class="cn">Premium</div><div data-hf-id="hf-ty73" class="cp">$3,500</div><div data-hf-id="hf-hfk0" class="cm">MXN</div></div>
+          </div>
+          <div data-hf-id="hf-xclk" class="cap"><h2 data-hf-id="hf-wqna">Landing pages <span data-hf-id="hf-zi48" class="hl">adaptadas a tu negocio</span></h2></div>
+        </section>
+
+        <!-- 7 CTA -->
+        <section data-hf-id="hf-iryx" class="scene" id="sCTA">
+          <div data-hf-id="hf-0fjs" class="brandmark"><div data-hf-id="hf-p0ai" class="logo-plate"><img data-hf-id="hf-6f91" src="logo-pcelectronics.jpg" alt="PcElectronics"></div></div>
+          <div data-hf-id="hf-ynwd" class="cta-h"><div data-hf-id="hf-q8r0">Lleva tu negocio a una</div><div data-hf-id="hf-ur8i" class="hl">presencia digital profesional</div></div>
+          <div data-hf-id="hf-n5xy" class="cta-sub">Solicita información y elige tu paquete ideal.</div>
+          <div data-hf-id="hf-2ivc" class="wa-btn"><span data-hf-id="hf-ojl9" class="wa-glow"></span>
+            <span data-hf-id="hf-ktg2" class="wa-ic"><svg data-hf-id="hf-efly" viewBox="0 0 32 32" fill="#25d366"><path data-hf-id="hf-nhk1" d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.7 1.9 6.7L3 29l7-1.8c1.9 1 4 1.6 6 1.6 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4a10 10 0 01-1.6-5.3C5.7 9.8 10.3 5.3 16 5.3s10.3 4.5 10.3 10.2S21.7 25.7 16 25.7zm5.8-7.6c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 01-4-3.5c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3 2.2.9 3 1 4.1.9.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z" /></svg></span>
+            Contáctanos
+          </div>
+          <div data-hf-id="hf-uvi4" class="contact"><span data-hf-id="hf-r5yq" class="fb-ic"><svg data-hf-id="hf-g8l9" viewBox="0 0 24 24" fill="#1877F2"><path data-hf-id="hf-43zf" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z" /></svg></span> facebook.com/PcElectronics7</div>
+        </section>
+
+      </div>
+      <div data-hf-id="hf-q7bi" class="vignette"></div>
+    </div>
+
+    <script>
+      /* deterministic particle placement (seeded PRNG) */
+      function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+      (function(){var rnd=mulberry32(1337);var box=document.getElementById('particles');var html='';
+        for(var i=0;i<20;i++){var x=rnd()*1080,y=rnd()*1920,s=2+rnd()*5,o=(0.15+rnd()*0.4).toFixed(2);
+          html+='<span class="pt" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px;width:'+s.toFixed(0)+'px;height:'+s.toFixed(0)+'px;opacity:'+o+'"></span>';}
+        box.innerHTML=html;})();
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      const S = { s1:0, s2:3, s3:7.5, s4:11.1, s5:14.7, s6:18.3, cta:21.8 };
+      const END = 27.5;
+
+      function show(sel, start, end){
+        tl.to(sel, { autoAlpha:1, duration:.3, ease:"power2.out", overwrite:"auto" }, start);
+        if(end!=null) tl.to(sel, { autoAlpha:0, duration:.3, ease:"power2.in", overwrite:"auto" }, end);
+      }
+
+      function countUp(sel, target, at, dur){
+        const el = document.querySelector(sel);
+        const STEPS = 22;
+        for(let i=0;i<=STEPS;i++){
+          const p=i/STEPS, e=1-Math.pow(1-p,3);
+          tl.set(el, { textContent: Math.round(e*target).toLocaleString('es-MX') }, at + p*dur);
+        }
+      }
+
+      /* background loops (finite repeats: floor(30/cycle)-1) */
+      tl.to(".blob.a", { x:50, y:70, scale:1.1, duration:6, yoyo:true, repeat:3, ease:"sine.inOut" }, 0);
+      tl.to(".blob.b", { x:-60, y:-50, scale:.92, duration:7, yoyo:true, repeat:2, ease:"sine.inOut" }, 0);
+
+      /* SCENE 1 — HOOK */
+      show("#s1", S.s1, S.s2);
+      tl.from("#s1 .tag",    { y:-30, opacity:0, duration:.4, ease:"back.out(1.4)" }, .15);
+      tl.from("#s1 .phone",  { y:60, scale:.86, opacity:0, duration:.5, ease:"power3.out" }, .2);
+      tl.from("#s1 .lp > *", { y:28, opacity:0, duration:.35, stagger:.12, ease:"power2.out" }, .4);
+      tl.from("#s1 .cap",    { y:34, opacity:0, duration:.45, ease:"power2.out" }, .6);
+      tl.fromTo("#s1 .cbtn .tap", { scale:.6, opacity:.9 }, { scale:1.3, opacity:0, duration:.7, ease:"power2.out" }, 1.2);
+
+      /* SCENE 2 — EDUCATIVO */
+      show("#s2", S.s2, S.s3);
+      tl.from("#s2 .edu-head", { y:34, opacity:0, duration:.45, ease:"power2.out" }, S.s2+.15);
+      tl.from("#s2 .wrow",     { x:-40, opacity:0, duration:.4, stagger:.12, ease:"power2.out" }, S.s2+.3);
+
+      /* PACKAGE SCENES */
+      function pkgScene(id, start, end, price){
+        show("#"+id, start, end);
+        tl.from("#"+id+" .pkg", { y:50, scale:.95, opacity:0, duration:.45, ease:"power3.out" }, start);
+        if(document.querySelector("#"+id+" .ribbon"))
+          tl.from("#"+id+" .ribbon", { y:-20, scale:.6, opacity:0, duration:.4, ease:"back.out(1.6)" }, start+.15);
+        tl.from("#"+id+" .steps, #"+id+" .pkg-name, #"+id+" .pkg-tag, #"+id+" .pkg-price",
+          { y:20, opacity:0, duration:.3, stagger:.07, ease:"power2.out" }, start+.2);
+        countUp("#"+id+" .num", price, start+.25, .42);
+        tl.from("#"+id+" .feats li", { x:-30, opacity:0, duration:.28, stagger:.06, ease:"power2.out" }, start+.3);
+        tl.from("#"+id+" .delivery", { y:20, opacity:0, duration:.3, ease:"power2.out" }, start+1.0);
+      }
+      pkgScene("s3", S.s3, S.s4, 1500);
+      pkgScene("s4", S.s4, S.s5, 2500);
+      pkgScene("s5", S.s5, S.s6, 3500);
+
+      /* SCENE 6 — VALOR */
+      show("#s6", S.s6, S.cta);
+      tl.from("#s6 .kicker", { y:20, opacity:0, duration:.4, ease:"power2.out" }, S.s6+.15);
+      tl.from("#s6 .ccard",  { y:40, scale:.9, opacity:0, duration:.4, stagger:.1, ease:"back.out(1.3)" }, S.s6+.25);
+      tl.from("#s6 .cap",    { y:34, opacity:0, duration:.45, ease:"power2.out" }, S.s6+.5);
+
+      /* SCENE 7 — CTA */
+      show("#sCTA", S.cta, null);
+      tl.fromTo("#sCTA", { scale:1.05 }, { scale:1, duration:5, ease:"none" }, S.cta);
+      tl.from("#sCTA .logo-plate", { y:40, scale:.9, opacity:0, duration:.5, ease:"back.out(1.3)" }, S.cta+.2);
+      tl.from("#sCTA .cta-h",   { y:30, opacity:0, duration:.5, ease:"power2.out" }, S.cta+.5);
+      tl.from("#sCTA .cta-sub", { y:20, opacity:0, duration:.5, ease:"power2.out" }, S.cta+.7);
+      tl.from("#sCTA .wa-btn",  { y:20, opacity:0, duration:.5, ease:"power2.out" }, S.cta+.9);
+      tl.from("#sCTA .contact", { y:20, opacity:0, duration:.5, ease:"power2.out" }, S.cta+1.1);
+      tl.fromTo("#sCTA .wa-glow", { scale:1, opacity:.4 }, { scale:1.08, opacity:.9, duration:1.4, yoyo:true, repeat:2, ease:"sine.inOut" }, S.cta+1.2);
+    </script>
+  </body>
+</html>

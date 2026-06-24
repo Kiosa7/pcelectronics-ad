@@ -1,0 +1,14 @@
+{
+  "languageCode": "es-US",
+  "voice": "es-US-Neural2-B",
+  "speakingRate": 1.05,
+  "lines": [
+    { "id": "s1",  "start": 0.2,  "text": "Creamos tu landing page profesional." },
+    { "id": "s2",  "start": 3.2,  "text": "Tu página web, hecha para que te contacten y te compren." },
+    { "id": "s3",  "start": 7.7,  "text": "Paquete básico: mil quinientos pesos." },
+    { "id": "s4",  "start": 12.2, "text": "Profesional, el recomendado: dos mil quinientos pesos." },
+    { "id": "s5",  "start": 16.7, "text": "Premium: tres mil quinientos pesos, al máximo nivel." },
+    { "id": "s6",  "start": 21.2, "text": "Landing pages a la medida de tu negocio." },
+    { "id": "cta", "start": 24.7, "text": "Lleva tu negocio a una presencia digital profesional. Contáctanos hoy con Pc Electronics." }
+  ]
+}
