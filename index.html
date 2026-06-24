@@ -111,6 +111,21 @@
         padding:16px 28px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
       .delivery svg{width:32px;height:32px;stroke:var(--cy2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+      .reason{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:880px}
+      .r-num{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:900;font-size:36px;letter-spacing:6px;color:var(--cy2);
+        padding:12px 30px;border:1px solid rgba(41,171,226,.35);border-radius:100px;background:rgba(41,171,226,.07);margin-bottom:54px}
+      .r-ic{width:210px;height:210px;border-radius:46px;display:flex;align-items:center;justify-content:center;margin-bottom:52px;
+        background:linear-gradient(180deg,rgba(41,171,226,.18),rgba(45,119,188,.05));border:1px solid rgba(41,171,226,.3);
+        box-shadow:0 44px 100px rgba(41,171,226,.22)}
+      .r-ic svg{width:112px;height:112px;stroke:#29ABE2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .r-h{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:82px;line-height:1.04;letter-spacing:-2px;margin-bottom:28px}
+      .r-p{font-size:39px;color:var(--mut);line-height:1.42;max-width:780px}
+
+      .chips{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:54px;max-width:900px}
+      .chip{display:inline-flex;align-items:center;gap:16px;font-size:33px;font-weight:600;padding:22px 36px;border-radius:100px;
+        background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+      .chip .ck{width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#04253f;font-weight:900;font-size:23px}
+
       .compare{display:flex;gap:24px;align-items:flex-end;margin-top:44px}
       .ccard{width:236px;border-radius:24px;padding:34px 24px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transform-origin:center center}
       .ccard.reco{transform:scale(1.12);border:2px solid transparent;background:linear-gradient(180deg,rgba(41,171,226,.12),rgba(255,255,255,.03)) padding-box,var(--gold-grad) border-box;box-shadow:0 30px 70px rgba(41,171,226,.3)}
@@ -126,7 +141,7 @@
       .logo-plate img{width:100%;display:block}
       .cta-h{font-family:"Sora","Inter",system-ui,sans-serif;font-weight:900;font-size:84px;line-height:1.04;letter-spacing:-2px;text-align:center}
       .cta-sub{margin-top:24px;font-size:38px;color:var(--mut);text-align:center;max-width:820px}
-      .wa-btn{margin-top:58px;font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:32px;line-height:1;white-space:nowrap;color:#06140b;background:linear-gradient(100deg,#25d366,#1ebe5a);
+      .wa-btn{margin-top:58px;font-family:"Sora","Inter",system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1;white-space:nowrap;color:#06140b;background:linear-gradient(100deg,#25d366,#1ebe5a);
         padding:40px 70px;border-radius:24px;display:flex;width:max-content;max-width:100%;align-items:center;gap:20px;position:relative}
       .wa-glow{position:absolute;inset:-4px;border-radius:28px;background:linear-gradient(100deg,#25d366,#1ebe5a);filter:blur(26px);opacity:.4;z-index:-1}
       .wa-ic{width:66px;height:66px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -137,17 +152,17 @@
     </style>
   </head>
   <body>
-    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
       <!-- Voiceover (Google Cloud TTS, es-US-Neural2-B) — direct children of root -->
       <audio data-hf-id="hf-uiko" id="v1" src="assets/voice/s1.mp3" data-start="0.2" data-duration="2.3" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-raye" id="v2" src="assets/voice/s2.mp3" data-start="3.2" data-duration="3.65" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-e7ir" id="v3" src="assets/voice/s3.mp3" data-start="7.7" data-duration="2.6" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-tpxe" id="v4" src="assets/voice/s4.mp3" data-start="11.3" data-duration="3.45" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-3g9l" id="v5" src="assets/voice/s5.mp3" data-start="14.9" data-duration="3.3" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-3f6p" id="v6" src="assets/voice/s6.mp3" data-start="18.5" data-duration="2.5" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-0udf" id="vcta" src="assets/voice/cta.mp3" data-start="21.8" data-duration="5.45" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-raye" id="v2" src="assets/voice/s2.mp3" data-start="3.2" data-duration="3.6" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-e7ir" id="v3" src="assets/voice/s3.mp3" data-start="7.7" data-duration="4.0" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-tpxe" id="v4" src="assets/voice/s4.mp3" data-start="12.2" data-duration="3.75" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3g9l" id="v5" src="assets/voice/s5.mp3" data-start="16.4" data-duration="3.3" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3f6p" id="v6" src="assets/voice/s6.mp3" data-start="20.1" data-duration="3.8" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-0udf" id="vcta" src="assets/voice/cta.mp3" data-start="24.3" data-duration="5.45" data-track-index="5" data-volume="1"></audio>
 
-      <div data-hf-id="hf-uy4m" id="stage" class="stage clip" data-start="0" data-duration="27.5" data-track-index="1" style="position:absolute;inset:0">
+      <div data-hf-id="hf-uy4m" id="stage" class="stage clip" data-start="0" data-duration="30" data-track-index="1" style="position:absolute;inset:0">
 
         <div data-hf-id="hf-07t4" class="blob a"></div>
         <div data-hf-id="hf-8voz" class="blob b"></div>
@@ -191,73 +206,48 @@
           </div>
         </section>
 
-        <!-- 3 BÁSICO -->
+        <!-- 3 RAZÓN 01 — PRESENCIA 24/7 -->
         <section data-hf-id="hf-hmvw" class="scene" id="s3">
-          <div data-hf-id="hf-tveu" class="pkg">
-            <div data-hf-id="hf-70xd" class="steps"><i data-hf-id="hf-l5u7" class="on"></i><i data-hf-id="hf-wt6k"></i><i data-hf-id="hf-zeb8"></i></div>
-            <div data-hf-id="hf-wlql" class="pkg-name">Básico</div>
-            <div data-hf-id="hf-6v3g" class="pkg-tag">Ideal para empezar tu presencia online</div>
-            <div data-hf-id="hf-ngfq" class="pkg-price"><span data-hf-id="hf-qkdj" class="cur">$</span><span data-hf-id="hf-kg25" class="num">0</span><span data-hf-id="hf-j351" class="mxn">MXN</span></div>
-            <ul data-hf-id="hf-mlt3" class="feats">
-              <li data-hf-id="hf-9i3g"><span data-hf-id="hf-51x0" class="ck">✓</span>Landing page responsiva (1 página)</li>
-              <li data-hf-id="hf-oor6"><span data-hf-id="hf-juh8" class="ck">✓</span>Diseño personalizado</li>
-              <li data-hf-id="hf-rsr0"><span data-hf-id="hf-ink5" class="ck">✓</span>Formulario + botón de WhatsApp</li>
-              <li data-hf-id="hf-ewif"><span data-hf-id="hf-j1v6" class="ck">✓</span>Integración con redes sociales</li>
-              <li data-hf-id="hf-otyv"><span data-hf-id="hf-l1eb" class="ck">✓</span>Optimización móvil</li>
-              <li data-hf-id="hf-7uo9"><span data-hf-id="hf-lfpc" class="ck">✓</span>1 ronda de ajustes</li>
-            </ul>
-            <div data-hf-id="hf-vt3i" class="delivery"><svg data-hf-id="hf-uvd2" viewBox="0 0 24 24"><circle data-hf-id="hf-q513" cx="12" cy="12" r="9" /><path data-hf-id="hf-zcgb" d="M12 7v5l3 2" /></svg>Entrega 3 a 5 días hábiles</div>
+          <div data-hf-id="hf-tveu" class="reason">
+            <div data-hf-id="hf-70xd" class="r-num">RAZÓN 01</div>
+            <div data-hf-id="hf-r3ic" class="r-ic"><svg data-hf-id="hf-r3sv" viewBox="0 0 24 24"><circle data-hf-id="hf-r3c1" cx="12" cy="12" r="9" /><path data-hf-id="hf-r3p1" d="M3 12h18" /><path data-hf-id="hf-r3p2" d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg></div>
+            <h2 data-hf-id="hf-r3h" class="r-h">Presencia <span data-hf-id="hf-r3hl" class="hl">24/7</span></h2>
+            <p data-hf-id="hf-r3p" class="r-p">Tu negocio visible las 24 horas, los 7 días de la semana, en cualquier dispositivo. Mientras tú descansas, tu página sigue trabajando.</p>
           </div>
         </section>
 
-        <!-- 4 PROFESIONAL -->
+        <!-- 4 RAZÓN 02 — CONFIANZA -->
         <section data-hf-id="hf-54df" class="scene" id="s4">
-          <div data-hf-id="hf-b7y7" class="pkg reco">
-            <div data-hf-id="hf-f7xk" class="ribbon">★ Recomendado</div>
-            <div data-hf-id="hf-y0yt" class="steps"><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-j2zz" class="on"></i><i data-hf-id="hf-ylp6"></i></div>
-            <div data-hf-id="hf-murw" class="pkg-name">Profesional</div>
-            <div data-hf-id="hf-7ume" class="pkg-tag">Todo lo del Básico, enfocado en conversión</div>
-            <div data-hf-id="hf-fk9m" class="pkg-price"><span data-hf-id="hf-4qbr" class="cur">$</span><span data-hf-id="hf-zddt" class="num">0</span><span data-hf-id="hf-hk3d" class="mxn">MXN</span></div>
-            <ul data-hf-id="hf-wwav" class="feats">
-              <li data-hf-id="hf-ashb"><span data-hf-id="hf-k8s9" class="ck">✓</span>Diseño enfocado en conversión</li>
-              <li data-hf-id="hf-ifjq"><span data-hf-id="hf-kn3a" class="ck">✓</span>Hasta 5 secciones</li>
-              <li data-hf-id="hf-2rir"><span data-hf-id="hf-g9pz" class="ck">✓</span>Formulario conectado a correo</li>
-              <li data-hf-id="hf-tts5"><span data-hf-id="hf-go10" class="ck">✓</span>Google Maps + Analytics</li>
-              <li data-hf-id="hf-ajq6"><span data-hf-id="hf-uflg" class="ck">✓</span>SEO básico + animaciones</li>
-              <li data-hf-id="hf-a59h"><span data-hf-id="hf-u1af" class="ck">✓</span>2 rondas de ajustes</li>
-            </ul>
-            <div data-hf-id="hf-hpeq" class="delivery"><svg data-hf-id="hf-uh21" viewBox="0 0 24 24"><circle data-hf-id="hf-pqq2" cx="12" cy="12" r="9" /><path data-hf-id="hf-3gob" d="M12 7v5l3 2" /></svg>Entrega 5 a 7 días hábiles</div>
+          <div data-hf-id="hf-b7y7" class="reason">
+            <div data-hf-id="hf-y0yt" class="r-num">RAZÓN 02</div>
+            <div data-hf-id="hf-r4ic" class="r-ic"><svg data-hf-id="hf-r4sv" viewBox="0 0 24 24"><path data-hf-id="hf-r4p1" d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 18.9 6.9 21.7l1-5.7-4.1-4 5.7-.8z" stroke-width="1.6" /></svg></div>
+            <h2 data-hf-id="hf-r4h" class="r-h">Genera <span data-hf-id="hf-r4hl" class="hl">confianza</span></h2>
+            <p data-hf-id="hf-r4p" class="r-p">Una imagen profesional que transmite seriedad y hace que te tomen en serio frente a tu competencia.</p>
           </div>
         </section>
 
-        <!-- 5 PREMIUM -->
+        <!-- 5 RAZÓN 03 — CONVIERTE -->
         <section data-hf-id="hf-yynm" class="scene" id="s5">
-          <div data-hf-id="hf-751m" class="pkg">
-            <div data-hf-id="hf-z7vw" class="steps"><i data-hf-id="hf-0l8b"></i><i data-hf-id="hf-0zjc"></i><i data-hf-id="hf-iooy" class="on"></i></div>
-            <div data-hf-id="hf-o48r" class="pkg-name">Premium</div>
-            <div data-hf-id="hf-ogod" class="pkg-tag">Todo lo del Profesional, al máximo nivel</div>
-            <div data-hf-id="hf-fykn" class="pkg-price"><span data-hf-id="hf-4c0q" class="cur">$</span><span data-hf-id="hf-0kaw" class="num">0</span><span data-hf-id="hf-ir0g" class="mxn">MXN</span></div>
-            <ul data-hf-id="hf-whzu" class="feats">
-              <li data-hf-id="hf-ekdx"><span data-hf-id="hf-tmze" class="ck">✓</span>Hasta 8 secciones</li>
-              <li data-hf-id="hf-evdx"><span data-hf-id="hf-t8od" class="ck">✓</span>Captura de prospectos + seguimiento</li>
-              <li data-hf-id="hf-fzeu"><span data-hf-id="hf-w0tk" class="ck">✓</span>Pixel de Meta</li>
-              <li data-hf-id="hf-qhq2"><span data-hf-id="hf-vmij" class="ck">✓</span>Optimización de velocidad</li>
-              <li data-hf-id="hf-ljmy"><span data-hf-id="hf-v87i" class="ck">✓</span>Formulario avanzado</li>
-              <li data-hf-id="hf-ummg"><span data-hf-id="hf-utwh" class="ck">✓</span>WhatsApp flotante + 3 ajustes</li>
-            </ul>
-            <div data-hf-id="hf-4xdk" class="delivery"><svg data-hf-id="hf-vnz4" viewBox="0 0 24 24"><circle data-hf-id="hf-pcf1" cx="12" cy="12" r="9" /><path data-hf-id="hf-32da" d="M12 7v5l3 2" /></svg>Entrega 7 a 10 días hábiles</div>
+          <div data-hf-id="hf-751m" class="reason">
+            <div data-hf-id="hf-z7vw" class="r-num">RAZÓN 03</div>
+            <div data-hf-id="hf-r5ic" class="r-ic"><svg data-hf-id="hf-r5sv" viewBox="0 0 24 24"><path data-hf-id="hf-r5p1" d="M4 20V4" /><path data-hf-id="hf-r5p2" d="M4 20h16" /><path data-hf-id="hf-r5p3" d="M7 16l4-5 3 3 5-7" /><path data-hf-id="hf-r5p4" d="M19 7v4M19 7h-4" /></svg></div>
+            <h2 data-hf-id="hf-r5h" class="r-h">Convierte <span data-hf-id="hf-r5hl" class="hl">visitas en clientes</span></h2>
+            <p data-hf-id="hf-r5p" class="r-p">Diseñada para guiar a cada visitante a contactarte y comprar. Más prospectos, más ventas y más crecimiento para tu negocio.</p>
           </div>
         </section>
 
-        <!-- 6 VALOR -->
+        <!-- 6 A LA MEDIDA -->
         <section data-hf-id="hf-v0jl" class="scene" id="s6">
           <div data-hf-id="hf-160m" class="kicker">◆ Diseño a tu medida</div>
-          <div data-hf-id="hf-krut" class="compare">
-            <div data-hf-id="hf-ncxd" class="ccard"><div data-hf-id="hf-nk6w" class="cn">Básico</div><div data-hf-id="hf-t9kt" class="cp">$1,500</div><div data-hf-id="hf-l8it" class="cm">MXN</div></div>
-            <div data-hf-id="hf-nwii" class="ccard reco"><div data-hf-id="hf-kmca" class="crib">★ Recomendado</div><div data-hf-id="hf-sqkf" class="cn">Profesional</div><div data-hf-id="hf-jey4" class="cp">$2,500</div><div data-hf-id="hf-g8mx" class="cm">MXN</div></div>
-            <div data-hf-id="hf-clr9" class="ccard"><div data-hf-id="hf-8oe0" class="cn">Premium</div><div data-hf-id="hf-ty73" class="cp">$3,500</div><div data-hf-id="hf-hfk0" class="cm">MXN</div></div>
+          <div data-hf-id="hf-krut" class="edu-head" style="margin-top:50px">
+            <h2 data-hf-id="hf-wqna">Una landing page <span data-hf-id="hf-zi48" class="hl">a la medida</span> de tu negocio</h2>
+            <p data-hf-id="hf-s6p">Lista para vender desde el primer día.</p>
           </div>
-          <div data-hf-id="hf-xclk" class="cap"><h2 data-hf-id="hf-wqna">Landing pages <span data-hf-id="hf-zi48" class="hl">adaptadas a tu negocio</span></h2></div>
+          <div data-hf-id="hf-chps" class="chips">
+            <div data-hf-id="hf-chp1" class="chip"><span data-hf-id="hf-ck1" class="ck">✓</span>Responsiva</div>
+            <div data-hf-id="hf-chp2" class="chip"><span data-hf-id="hf-ck2" class="ck">✓</span>Optimizada para móvil</div>
+            <div data-hf-id="hf-chp3" class="chip"><span data-hf-id="hf-ck3" class="ck">✓</span>Lista para vender</div>
+          </div>
         </section>
 
         <!-- 7 CTA -->
@@ -288,21 +278,12 @@
       const tl = gsap.timeline({ paused: true });
       window.__timelines["main"] = tl;
 
-      const S = { s1:0, s2:3, s3:7.5, s4:11.1, s5:14.7, s6:18.3, cta:21.8 };
-      const END = 27.5;
+      const S = { s1:0, s2:3, s3:7.5, s4:12.0, s5:16.2, s6:19.9, cta:24.1 };
+      const END = 30.0;
 
       function show(sel, start, end){
         tl.to(sel, { autoAlpha:1, duration:.3, ease:"power2.out", overwrite:"auto" }, start);
         if(end!=null) tl.to(sel, { autoAlpha:0, duration:.3, ease:"power2.in", overwrite:"auto" }, end);
-      }
-
-      function countUp(sel, target, at, dur){
-        const el = document.querySelector(sel);
-        const STEPS = 22;
-        for(let i=0;i<=STEPS;i++){
-          const p=i/STEPS, e=1-Math.pow(1-p,3);
-          tl.set(el, { textContent: Math.round(e*target).toLocaleString('es-MX') }, at + p*dur);
-        }
       }
 
       /* background loops (finite repeats: floor(30/cycle)-1) */
@@ -322,27 +303,23 @@
       tl.from("#s2 .edu-head", { y:34, opacity:0, duration:.45, ease:"power2.out" }, S.s2+.15);
       tl.from("#s2 .wrow",     { x:-40, opacity:0, duration:.4, stagger:.12, ease:"power2.out" }, S.s2+.3);
 
-      /* PACKAGE SCENES */
-      function pkgScene(id, start, end, price){
+      /* REASON SCENES — por qué es importante */
+      function reasonScene(id, start, end){
         show("#"+id, start, end);
-        tl.from("#"+id+" .pkg", { y:50, scale:.95, opacity:0, duration:.45, ease:"power3.out" }, start);
-        if(document.querySelector("#"+id+" .ribbon"))
-          tl.from("#"+id+" .ribbon", { y:-20, scale:.6, opacity:0, duration:.4, ease:"back.out(1.6)" }, start+.15);
-        tl.from("#"+id+" .steps, #"+id+" .pkg-name, #"+id+" .pkg-tag, #"+id+" .pkg-price",
-          { y:20, opacity:0, duration:.3, stagger:.07, ease:"power2.out" }, start+.2);
-        countUp("#"+id+" .num", price, start+.25, .42);
-        tl.from("#"+id+" .feats li", { x:-30, opacity:0, duration:.28, stagger:.06, ease:"power2.out" }, start+.3);
-        tl.from("#"+id+" .delivery", { y:20, opacity:0, duration:.3, ease:"power2.out" }, start+1.0);
+        tl.from("#"+id+" .r-num", { y:-20, opacity:0, duration:.4, ease:"back.out(1.5)" }, start+.1);
+        tl.from("#"+id+" .r-ic",  { scale:.6, opacity:0, duration:.5, ease:"back.out(1.4)" }, start+.2);
+        tl.from("#"+id+" .r-h",   { y:30, opacity:0, duration:.45, ease:"power2.out" }, start+.45);
+        tl.from("#"+id+" .r-p",   { y:24, opacity:0, duration:.45, ease:"power2.out" }, start+.62);
       }
-      pkgScene("s3", S.s3, S.s4, 1500);
-      pkgScene("s4", S.s4, S.s5, 2500);
-      pkgScene("s5", S.s5, S.s6, 3500);
+      reasonScene("s3", S.s3, S.s4);
+      reasonScene("s4", S.s4, S.s5);
+      reasonScene("s5", S.s5, S.s6);
 
-      /* SCENE 6 — VALOR */
+      /* SCENE 6 — A LA MEDIDA */
       show("#s6", S.s6, S.cta);
-      tl.from("#s6 .kicker", { y:20, opacity:0, duration:.4, ease:"power2.out" }, S.s6+.15);
-      tl.from("#s6 .ccard",  { y:40, scale:.9, opacity:0, duration:.4, stagger:.1, ease:"back.out(1.3)" }, S.s6+.25);
-      tl.from("#s6 .cap",    { y:34, opacity:0, duration:.45, ease:"power2.out" }, S.s6+.5);
+      tl.from("#s6 .kicker",   { y:20, opacity:0, duration:.4, ease:"power2.out" }, S.s6+.15);
+      tl.from("#s6 .edu-head", { y:34, opacity:0, duration:.45, ease:"power2.out" }, S.s6+.3);
+      tl.from("#s6 .chip",     { y:24, scale:.92, opacity:0, duration:.4, stagger:.12, ease:"back.out(1.3)" }, S.s6+.5);
 
       /* SCENE 7 — CTA */
       show("#sCTA", S.cta, null);

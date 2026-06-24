@@ -19,34 +19,34 @@
     {
       "id": "s3",
       "start": 7.7,
-      "duration_s": 2.559875,
+      "duration_s": 3.9965,
       "file": "assets/voice/s3.mp3",
-      "text": "Paquete básico: mil quinientos pesos."
+      "text": "Tu negocio visible las veinticuatro horas, los siete días de la semana."
     },
     {
       "id": "s4",
-      "start": 12.2,
-      "duration_s": 3.39575,
+      "start": 11.3,
+      "duration_s": 3.70925,
       "file": "assets/voice/s4.mp3",
-      "text": "Profesional, el recomendado: dos mil quinientos pesos."
+      "text": "Una imagen profesional que transmite confianza y te hace destacar."
     },
     {
       "id": "s5",
-      "start": 16.7,
-      "duration_s": 3.212875,
+      "start": 14.9,
+      "duration_s": 3.239,
       "file": "assets/voice/s5.mp3",
-      "text": "Premium: tres mil quinientos pesos, al máximo nivel."
+      "text": "Convierte tus visitas en clientes y haz crecer tu negocio."
     },
     {
       "id": "s6",
-      "start": 21.2,
-      "duration_s": 2.42925,
+      "start": 18.5,
+      "duration_s": 3.7615,
       "file": "assets/voice/s6.mp3",
-      "text": "Landing pages a la medida de tu negocio."
+      "text": "Una landing page a la medida de tu negocio, lista para vender."
     },
     {
       "id": "cta",
-      "start": 24.7,
+      "start": 21.8,
       "duration_s": 5.43325,
       "file": "assets/voice/cta.mp3",
       "text": "Lleva tu negocio a una presencia digital profesional. Contáctanos hoy con Pc Electronics."
