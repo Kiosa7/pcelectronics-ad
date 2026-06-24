@@ -1,7 +1,7 @@
 {
   "languageCode": "es-US",
   "voice": "es-US-Neural2-B",
-  "speakingRate": 1.05,
+  "speakingRate": 1.2,
   "lines": [
     { "id": "s1",  "start": 0.2,  "text": "Creamos tu landing page profesional." },
     { "id": "s2",  "start": 3.2,  "text": "Tu página web, hecha para que te contacten y te compren." },

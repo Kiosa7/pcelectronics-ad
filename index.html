@@ -152,17 +152,17 @@
     </style>
   </head>
   <body>
-    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
       <!-- Voiceover (Google Cloud TTS, es-US-Neural2-B) — direct children of root -->
-      <audio data-hf-id="hf-uiko" id="v1" src="assets/voice/s1.mp3" data-start="0.2" data-duration="2.3" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-raye" id="v2" src="assets/voice/s2.mp3" data-start="3.2" data-duration="3.6" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-e7ir" id="v3" src="assets/voice/s3.mp3" data-start="7.7" data-duration="4.0" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-tpxe" id="v4" src="assets/voice/s4.mp3" data-start="12.2" data-duration="3.75" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-3g9l" id="v5" src="assets/voice/s5.mp3" data-start="16.4" data-duration="3.3" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-3f6p" id="v6" src="assets/voice/s6.mp3" data-start="20.1" data-duration="3.8" data-track-index="5" data-volume="1"></audio>
-      <audio data-hf-id="hf-0udf" id="vcta" src="assets/voice/cta.mp3" data-start="24.3" data-duration="5.45" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-uiko" id="v1" src="assets/voice/s1.mp3" data-start="0.15" data-duration="2.05" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-raye" id="v2" src="assets/voice/s2.mp3" data-start="2.6" data-duration="3.15" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-e7ir" id="v3" src="assets/voice/s3.mp3" data-start="6.15" data-duration="3.5" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-tpxe" id="v4" src="assets/voice/s4.mp3" data-start="10.1" data-duration="3.3" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3g9l" id="v5" src="assets/voice/s5.mp3" data-start="13.8" data-duration="2.85" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-3f6p" id="v6" src="assets/voice/s6.mp3" data-start="17.05" data-duration="3.35" data-track-index="5" data-volume="1"></audio>
+      <audio data-hf-id="hf-0udf" id="vcta" src="assets/voice/cta.mp3" data-start="20.8" data-duration="4.8" data-track-index="5" data-volume="1"></audio>
 
-      <div data-hf-id="hf-uy4m" id="stage" class="stage clip" data-start="0" data-duration="30" data-track-index="1" style="position:absolute;inset:0">
+      <div data-hf-id="hf-uy4m" id="stage" class="stage clip" data-start="0" data-duration="26" data-track-index="1" style="position:absolute;inset:0">
 
         <div data-hf-id="hf-07t4" class="blob a"></div>
         <div data-hf-id="hf-8voz" class="blob b"></div>
@@ -278,8 +278,8 @@
       const tl = gsap.timeline({ paused: true });
       window.__timelines["main"] = tl;
 
-      const S = { s1:0, s2:3, s3:7.5, s4:12.0, s5:16.2, s6:19.9, cta:24.1 };
-      const END = 30.0;
+      const S = { s1:0, s2:2.45, s3:6.0, s4:9.95, s5:13.65, s6:16.9, cta:20.65 };
+      const END = 26.0;
 
       function show(sel, start, end){
         tl.to(sel, { autoAlpha:1, duration:.3, ease:"power2.out", overwrite:"auto" }, start);

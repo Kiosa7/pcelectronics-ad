@@ -5,49 +5,49 @@
     {
       "id": "s1",
       "start": 0.2,
-      "duration_s": 2.246375,
+      "duration_s": 2.01125,
       "file": "assets/voice/s1.mp3",
       "text": "Creamos tu landing page profesional."
     },
     {
       "id": "s2",
       "start": 3.2,
-      "duration_s": 3.578625,
+      "duration_s": 3.1345,
       "file": "assets/voice/s2.mp3",
       "text": "Tu página web, hecha para que te contacten y te compren."
     },
     {
       "id": "s3",
       "start": 7.7,
-      "duration_s": 3.9965,
+      "duration_s": 3.50025,
       "file": "assets/voice/s3.mp3",
       "text": "Tu negocio visible las veinticuatro horas, los siete días de la semana."
     },
     {
       "id": "s4",
       "start": 11.3,
-      "duration_s": 3.70925,
+      "duration_s": 3.265125,
       "file": "assets/voice/s4.mp3",
       "text": "Una imagen profesional que transmite confianza y te hace destacar."
     },
     {
       "id": "s5",
       "start": 14.9,
-      "duration_s": 3.239,
+      "duration_s": 2.821,
       "file": "assets/voice/s5.mp3",
       "text": "Convierte tus visitas en clientes y haz crecer tu negocio."
     },
     {
       "id": "s6",
       "start": 18.5,
-      "duration_s": 3.7615,
+      "duration_s": 3.317375,
       "file": "assets/voice/s6.mp3",
       "text": "Una landing page a la medida de tu negocio, lista para vender."
     },
     {
       "id": "cta",
       "start": 21.8,
-      "duration_s": 5.43325,
+      "duration_s": 4.754125,
       "file": "assets/voice/cta.mp3",
       "text": "Lleva tu negocio a una presencia digital profesional. Contáctanos hoy con Pc Electronics."
     }
